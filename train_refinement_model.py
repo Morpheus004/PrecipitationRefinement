@@ -88,8 +88,11 @@ def train_refinement_model(model,logger, train_loader, val_loader=None,
         mlflow.log_param("optimizer", "Adam")
         mlflow.log_param("loss_function", "MSELoss")
         mlflow.log_param("train_dataset_size", len(train_loader.dataset))
-        # as datasets are concatenated
-        max_val = getattr(train_loader.datasets[0], 'global_max', None)
+        # Unwrap Subset (from random_split) and ConcatDataset to reach the global max
+        ds = getattr(train_loader.dataset, 'dataset', train_loader.dataset)
+        if hasattr(ds, 'datasets'):
+            ds = ds.datasets[0]
+        max_val = getattr(ds, 'global_max', None)
         if max_val is not None:
             mlflow.log_param("global_max_value", max_val)
 

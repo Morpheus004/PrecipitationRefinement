@@ -9,3 +9,8 @@ Losses/*
 Notebooks/*
 *.log
 mlruns/*
+inference/*
+*.nc
+*.pt
+*.pth
+nohup.out
